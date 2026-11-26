@@ -1,200 +1,347 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Home</title>
-	</head>
-	<body>
-		<header>
-			<svg
-				width="32"
-				height="32"
-				viewBox="0 0 32 32"
-				fill="none"
-				xmlns="http://www.w3.org/2000/svg"
-			>
-				<path
-					d="M22.5083 31.1795H8.6679C3.48226 31.1795 0 27.5348 0 22.1112V9.06831C0 3.64472 3.48226 0 8.6679 0H22.5099C27.6956 0 31.1795 3.64472 31.1795 9.06831V22.1112C31.1795 27.5348 27.6939 31.1795 22.5083 31.1795ZM8.86438 21.7552C8.86438 22.8039 9.71771 23.6572 10.7663 23.6572C11.0978 23.6572 11.4244 23.5702 11.6968 23.4143L15.6073 21.2219L19.4801 23.411C20.3925 23.9263 21.556 23.5948 22.0729 22.6775C22.2288 22.3936 22.3125 22.0736 22.3125 21.752L22.3093 11.4775C22.3093 9.00121 20.637 7.52264 17.8358 7.52264H13.3394C10.5792 7.52264 8.86438 8.98808 8.86438 11.3462V21.7552Z"
-					fill-rule="evenodd"
-					clip-rule="evenodd"
-					fill="#014745"
-				/>
-			</svg>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <link rel="stylesheet" href="styles.css?v=1.0" />
 
-			<h1>Bookmark Manager</h1>
+    <script>
+      const MAX_TENTATIVES = 10;
+      const DELAI_MS = 500;
+      const DELAI_MAX_MS = 3000;
 
-			<div class="header-left">
-				<div class="head-left">
-					<input type="text" placeholder="Search by title..." />
-				</div>
-				<div class="head-right">
-					<button>Inscription</button>
-					<button>Se connecter</button>
-				</div>
-			</div>
-		</header>
-		<main>
-			<section class="choice">
-				<div class="home">
-					<svg
-						width="17"
-						height="18"
-						viewBox="0 0 17 18"
-						fill="none"
-						xmlns="http://www.w3.org/2000/svg"
-					>
-						<path
-							d="M4.96678 13.0776H11.6334M7.48152 1.21428L1.8296 5.61022C1.45179 5.90407 1.26289 6.051 1.1268 6.235C1.00625 6.39799 0.916444 6.5816 0.861799 6.77683C0.80011 6.99722 0.80011 7.23653 0.80011 7.71516V13.7443C0.80011 14.6777 0.80011 15.1444 0.981766 15.5009C1.14155 15.8145 1.39652 16.0695 1.71013 16.2293C2.06665 16.4109 2.53336 16.4109 3.46678 16.4109H13.1334C14.0669 16.4109 14.5336 16.4109 14.8901 16.2293C15.2037 16.0695 15.4587 15.8145 15.6185 15.5009C15.8001 15.1444 15.8001 14.6777 15.8001 13.7443V7.71516C15.8001 7.23653 15.8001 6.99722 15.7384 6.77683C15.6838 6.5816 15.594 6.39799 15.4734 6.235C15.3373 6.051 15.1484 5.90407 14.7706 5.61022L9.1187 1.21428C8.82593 0.986571 8.67954 0.872716 8.5179 0.82895C8.37527 0.790334 8.22495 0.790334 8.08232 0.82895C7.92068 0.872716 7.77429 0.986571 7.48152 1.21428Z"
-							stroke-width="1.6"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							stroke="#051513"
-						/>
-					</svg>
+      document.addEventListener(
+        'error',
+        (event) => {
+          const img = event.target;
+          if (!(img instanceof HTMLImageElement)) return;
 
-					<span>Home</span>
-				</div>
-				<div class="archived">
-					<svg
-						width="20"
-						height="20"
-						viewBox="0 0 20 20"
-						fill="none"
-						xmlns="http://www.w3.org/2000/svg"
-					>
-						<path
-							d="M3.33335 6.66383C3.19668 6.6603 3.09743 6.65239 3.0082 6.63464C2.34705 6.50313 1.83022 5.9863 1.69871 5.32515C1.66669 5.16415 1.66669 4.97055 1.66669 4.58333C1.66669 4.19612 1.66669 4.00251 1.69871 3.84152C1.83022 3.18037 2.34705 2.66354 3.0082 2.53202C3.1692 2.5 3.36281 2.5 3.75002 2.5H16.25C16.6372 2.5 16.8308 2.5 16.9918 2.53202C17.653 2.66354 18.1698 3.18037 18.3013 3.84152C18.3334 4.00251 18.3334 4.19612 18.3334 4.58333C18.3334 4.97055 18.3334 5.16415 18.3013 5.32515C18.1698 5.9863 17.653 6.50313 16.9918 6.63464C16.9026 6.65239 16.8034 6.6603 16.6667 6.66383M8.33335 10.8333H11.6667M3.33335 6.66667H16.6667V13.5C16.6667 14.9001 16.6667 15.6002 16.3942 16.135C16.1545 16.6054 15.7721 16.9878 15.3017 17.2275C14.7669 17.5 14.0668 17.5 12.6667 17.5H7.33335C5.93322 17.5 5.23316 17.5 4.69838 17.2275C4.22797 16.9878 3.84552 16.6054 3.60584 16.135C3.33335 15.6002 3.33335 14.9001 3.33335 13.5V6.66667Z"
-							stroke-width="1.6"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							stroke="#4D4D4D"
-						/>
-					</svg>
-					<span>Archived</span>
-				</div>
+          const tentatives = Number(img.dataset.retry || 0);
 
-				<section class="tags">
-					<h4>Tags</h4>
+          if (tentatives >= MAX_TENTATIVES) {
+            console.warn(
+              'Image impossible à charger :',
+              img.dataset.originalSrc || img.src,
+            );
+            return;
+          }
 
-					<div class="all">
-						<label for="ai">
-							<input type="checkbox" name="ai" id="ai" />
-							AI
-						</label>
-					</div>
-					<div class="1">
-						<label for="community">
-							<input type="checkbox" name="community" id="community" />
-							Community
-						</label>
-					</div>
-					<div class="2">
-						<label for="">
-							<input type="checkbox" name="compat" id="compatibility" />
-							Compatibility
-						</label>
-					</div>
-					<div class="3">
-						<label for="">
-							<input type="checkbox" name="css" id="css" />
-							CSS
-						</label>
-					</div>
-					<div class="4">
-						<label for="">
-							<input type="checkbox" name="design" id="design" />
-							Design
-						</label>
-					</div>
-					<div class="5">
-						<label for="">
-							<input type="checkbox" name="framework" id="framework" />
-							Framework
-						</label>
-					</div>
-					<div class="6">
-						<label for="">
-							<input type="checkbox" name="git" id="git" />
-							Git
-						</label>
-					</div>
-					<div class="7">
-						<label for="">
-							<input type="checkbox" name="html" id="html" />
-							HTML
-						</label>
-					</div>
-					<div class="8">
-						<label for="">
-							<input type="checkbox" name="js" id="js" />
-							Javascript
-						</label>
-					</div>
-					<div class="9">
-						<label for="">
-							<input type="checkbox" name="layout" id="layout" />
-							Layout
-						</label>
-					</div>
-					<div class="10">
-						<label for="">
-							<input type="checkbox" name="learn" id="learn" />
-							Learning
-						</label>
-					</div>
-					<div class="11">
-						<label for="">
-							<input type="checkbox" name="perform" id="perform" />
-							Performance
-						</label>
-					</div>
-					<div class="12">
-						<label for="">
-							<input type="checkbox" name="practice" id="practice" />
-							Practice
-						</label>
-					</div>
-					<div class="13">
-						<label for="">
-							<input type="checkbox" name="ref" id="ref" />
-							Reference
-						</label>
-					</div>
-					<div class="14">
-						<label for="">
-							<input type="checkbox" name="tips" id="tips" />
-							Tips
-						</label>
-					</div>
-					<div class="15">
-						<label for="">
-							<input type="checkbox" name="tools" id="tools" />
-							Tools
-						</label>
-					</div>
-					<div class="16">
-						<label for="">
-							<input type="checkbox" name="tuto" id="tuto" />
-							Tutorial
-						</label>
-					</div>
-				</section>
-			</section>
-			<section id="AllBookMarks">
-				<h2>All bookmarks</h2>
-				<div id="bookMarks">
-					<div class="book1"></div>
-					<div class="book2"></div>
-					<div class="book3"></div>
-					<div class="book4"></div>
-					<div class="book5"></div>
-					<div class="book6"></div>
-					<div class="book7"></div>
-					<div class="book8"></div>
-					<div class="book9"></div>
-				</div>
-			</section>
-		</main>
-	</body>
+          if (!img.dataset.originalSrc) {
+            img.dataset.originalSrc = img.getAttribute('src');
+          }
+
+          img.dataset.retry = tentatives + 1;
+          const delai = Math.min(DELAI_MS * (tentatives + 1), DELAI_MAX_MS);
+
+          setTimeout(() => {
+            const url = img.dataset.originalSrc;
+            const separateur = url.includes('?') ? '&' : '?';
+            img.src = `${url}${separateur}retry=${img.dataset.retry}`;
+          }, delai);
+        },
+        true,
+      );
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="left1">
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g clip-path="url(#clip0_810_3038)">
+            <rect x="7" y="5" width="18" height="23" fill="white" />
+            <path
+              d="M11.736 11.7565C11.736 11.3151 11.736 10.3944 13.7495 10.3944H18.2459C20.2578 10.3944 20.2578 11.3282 20.2578 11.8878L20.2611 21.2039L16.6246 19.1477C16.2504 18.936 15.7926 18.936 15.4184 19.146L11.736 21.2104V11.7565Z"
+              fill="#014745"
+            />
+            <path
+              d="M22.9188 31.5898H9.07836C3.89272 31.5898 0.410461 27.945 0.410461 22.5215V9.47859C0.410461 4.055 3.89272 0.410278 9.07836 0.410278H22.9204C28.1061 0.410278 31.5899 4.055 31.5899 9.47859V22.5215C31.5899 27.945 28.1044 31.5898 22.9188 31.5898ZM9.27484 22.1655C9.27484 23.2141 10.1282 24.0675 11.1768 24.0675C11.5083 24.0675 11.8348 23.9805 12.1073 23.8246L16.0178 21.6322L19.8906 23.8213C20.803 24.3366 21.9665 24.0051 22.4834 23.0878C22.6393 22.8039 22.723 22.4839 22.723 22.1622L22.7197 11.8878C22.7197 9.41148 21.0475 7.93292 18.2463 7.93292H13.7499C10.9897 7.93292 9.27484 9.39836 9.27484 11.7565V22.1655Z"
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              fill="#014745"
+            />
+          </g>
+          <defs>
+            <clipPath id="clip0_810_3038">
+              <rect width="32" height="32" fill="white" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <h2 class="title">Bookmark Manager</h2>
+      </div>
+
+      <div class="header-left">
+        <div class="head-left">
+          <img class="search" src="assets/Search Icon.svg" alt="01" />
+          <input class="input1" type="text" placeholder="Search by title..." />
+        </div>
+        <div class="head-right">
+          <button>Inscription</button>
+          <button>Se connecter</button>
+          <button>
+            <svg
+              class="addBook"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M9.99996 4.16666V15.8333M4.16663 9.99999H15.8333"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="white"
+              />
+            </svg>
+            Add BookMark
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="choice">
+        <button class="H home">
+          <div class="home">
+            <svg
+              width="17"
+              height="18"
+              viewBox="0 0 17 18"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M4.96678 13.0776H11.6334M7.48152 1.21428L1.8296 5.61022C1.45179 5.90407 1.26289 6.051 1.1268 6.235C1.00625 6.39799 0.916444 6.5816 0.861799 6.77683C0.80011 6.99722 0.80011 7.23653 0.80011 7.71516V13.7443C0.80011 14.6777 0.80011 15.1444 0.981766 15.5009C1.14155 15.8145 1.39652 16.0695 1.71013 16.2293C2.06665 16.4109 2.53336 16.4109 3.46678 16.4109H13.1334C14.0669 16.4109 14.5336 16.4109 14.8901 16.2293C15.2037 16.0695 15.4587 15.8145 15.6185 15.5009C15.8001 15.1444 15.8001 14.6777 15.8001 13.7443V7.71516C15.8001 7.23653 15.8001 6.99722 15.7384 6.77683C15.6838 6.5816 15.594 6.39799 15.4734 6.235C15.3373 6.051 15.1484 5.90407 14.7706 5.61022L9.1187 1.21428C8.82593 0.986571 8.67954 0.872716 8.5179 0.82895C8.37527 0.790334 8.22495 0.790334 8.08232 0.82895C7.92068 0.872716 7.77429 0.986571 7.48152 1.21428Z"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#051513"
+              />
+            </svg>
+
+            <span><a href="index.html">Home</a></span>
+          </div>
+        </button>
+        <div class="archived">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M3.33335 6.66383C3.19668 6.6603 3.09743 6.65239 3.0082 6.63464C2.34705 6.50313 1.83022 5.9863 1.69871 5.32515C1.66669 5.16415 1.66669 4.97055 1.66669 4.58333C1.66669 4.19612 1.66669 4.00251 1.69871 3.84152C1.83022 3.18037 2.34705 2.66354 3.0082 2.53202C3.1692 2.5 3.36281 2.5 3.75002 2.5H16.25C16.6372 2.5 16.8308 2.5 16.9918 2.53202C17.653 2.66354 18.1698 3.18037 18.3013 3.84152C18.3334 4.00251 18.3334 4.19612 18.3334 4.58333C18.3334 4.97055 18.3334 5.16415 18.3013 5.32515C18.1698 5.9863 17.653 6.50313 16.9918 6.63464C16.9026 6.65239 16.8034 6.6603 16.6667 6.66383M8.33335 10.8333H11.6667M3.33335 6.66667H16.6667V13.5C16.6667 14.9001 16.6667 15.6002 16.3942 16.135C16.1545 16.6054 15.7721 16.9878 15.3017 17.2275C14.7669 17.5 14.0668 17.5 12.6667 17.5H7.33335C5.93322 17.5 5.23316 17.5 4.69838 17.2275C4.22797 16.9878 3.84552 16.6054 3.60584 16.135C3.33335 15.6002 3.33335 14.9001 3.33335 13.5V6.66667Z"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke="#4D4D4D"
+            />
+          </svg>
+          <button class="archiv">
+            <span><a href="#">Archived</a></span>
+          </button>
+        </div>
+
+        <section class="tags">
+          <h4>Tags</h4>
+
+          <div class="all">
+            <label for="ai">
+              AI
+              <input type="checkbox" name="ai" id="ai" />
+            </label>
+          </div>
+          <div class="1">
+            <label for="community">
+              Community
+              <input type="checkbox" name="community" id="community" />
+            </label>
+          </div>
+          <div class="2">
+            <label for="compat">
+              Compatibility
+              <input type="checkbox" name="compat" id="compatibility" />
+            </label>
+          </div>
+          <div class="3">
+            <label for="css">
+              CSS
+              <input type="checkbox" name="css" id="css" />
+            </label>
+          </div>
+          <div class="4">
+            <label for="design">
+              Design
+              <input type="checkbox" name="design" id="design" />
+            </label>
+          </div>
+          <div class="5">
+            <label for="framework">
+              Framework
+              <input type="checkbox" name="framework" id="framework" />
+            </label>
+          </div>
+          <div class="6">
+            <label for="git">
+              Git
+              <input type="checkbox" name="git" id="git" />
+            </label>
+          </div>
+          <div class="7">
+            <label for="html">
+              HTML
+              <input type="checkbox" name="html" id="html" />
+            </label>
+          </div>
+          <div class="8">
+            <label for="js">
+              Javascript
+              <input type="checkbox" name="js" id="js" />
+            </label>
+          </div>
+          <div class="9">
+            <label for="layout">
+              Layout
+              <input type="checkbox" name="layout" id="layout" />
+            </label>
+          </div>
+          <div class="10">
+            <label for="learn">
+              Learning
+              <input type="checkbox" name="learn" id="learn" />
+            </label>
+          </div>
+          <div class="11">
+            <label for="pref">
+              Performance
+              <input type="checkbox" name="perform" id="perform" />
+            </label>
+          </div>
+          <div class="12">
+            <label for="practice">
+              Practice
+              <input type="checkbox" name="practice" id="practice" />
+            </label>
+          </div>
+          <div class="13">
+            <label for="ref">
+              Reference
+              <input type="checkbox" name="ref" id="ref" />
+            </label>
+          </div>
+          <div class="14">
+            <label for="tips">
+              Tips
+              <input type="checkbox" name="tips" id="tips" />
+            </label>
+          </div>
+          <div class="15">
+            <label for="tools">
+              Tools
+              <input type="checkbox" name="tools" id="tools" />
+            </label>
+          </div>
+          <div class="16">
+            <label for="tutos">
+              Tutorial
+              <input type="checkbox" name="tuto" id="tuto" />
+            </label>
+          </div>
+        </section>
+      </section>
+      <section id="AllBookMarks">
+        <h2>All bookmarks</h2>
+        <div id="bookMarks">
+          <div class="book1">
+            <div class="sect1">
+              <img src="bookMarks/Logo.svg" alt="1" />
+              <div class="titles">
+                <h3>Frontend Mentor</h3>
+                <h6>frontendmentor.io</h6>
+              </div>
+              <img class="dots" src="assets/dots-vertical.svg" alt="" />
+            </div>
+            <hr />
+          </div>
+          <div class="book2">
+            <div class="sect1">
+              <img src="bookMarks/Logo-1.svg" alt="2" />
+              <div class="titles">
+                <h3>Frontend Mentor</h3>
+                <h6>frontendmentor.io</h6>
+              </div>
+              <img class="dots" src="assets/dots-vertical.svg" alt="" />
+            </div>
+            <hr />
+          </div>
+          <div class="book3">
+            <img src="bookMarks/Logo-2.svg" alt="3" />
+            <div class="titles">
+              <h3>Frontend Mentor</h3>
+              <h6>frontendmentor.io</h6>
+            </div>
+            <img class="dots" src="assets/dots-vertical.svg" alt="" />
+            <hr />
+          </div>
+          <div class="book4">
+            <img src="bookMarks/Logo-3.svg" alt="4" />
+            <div class="titles">
+              <h3>Frontend Mentor</h3>
+              <h6>frontendmentor.io</h6>
+            </div>
+            <img class="dots" src="assets/dots-vertical.svg" alt="" />
+          </div>
+          <div class="book5">
+            <img src="bookMarks/Logo-4.svg" alt="5" />
+            <div class="titles">
+              <h3>Frontend Mentor</h3>
+              <h6>frontendmentor.io</h6>
+            </div>
+            <img class="dots" src="assets/dots-vertical.svg" alt="" />
+          </div>
+          <div class="book6">
+            <img src="bookMarks/Logo-5.svg" alt="6" />
+            <div class="titles">
+              <h3>Frontend Mentor</h3>
+              <h6>frontendmentor.io</h6>
+            </div>
+            <img class="dots" src="assets/dots-vertical.svg" alt="" />
+          </div>
+          <div class="book7">
+            <img src="bookMarks/Logo-6.svg" alt="7" />
+            <div class="titles">
+              <h3>Frontend Mentor</h3>
+              <h6>frontendmentor.io</h6>
+            </div>
+            <img class="dots" src="assets/dots-vertical.svg" alt="" />
+          </div>
+          <div class="book8">
+            <img src="bookMarks/Logo-7.svg" alt="8" />
+            <div class="titles">
+              <h3>Frontend Mentor</h3>
+              <h6>frontendmentor.io</h6>
+            </div>
+            <img class="dots" src="assets/dots-vertical.svg" alt="" />
+          </div>
+          <div class="book9">
+            <img src="bookMarks/Logo-8.svg" alt="9" />
+            <div class="titles">
+              <h3>Frontend Mentor</h3>
+              <h6>frontendmentor.io</h6>
+            </div>
+            <img class="dots" src="assets/dots-vertical.svg" alt="" />
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>

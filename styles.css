@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  --background-color-all: #e8f0ef;
+  --background-color-first: #ffffff;
+  --background-home-btn: #e8f0ef;
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Manrope', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--background-color-all);
+}
+
+header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: var(--background-color-first);
+  height: 10vh;
+}
+
+.title {
+  font-family: 'Roboto', sans-serif;
+}
+
+.left1 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 40%;
+  margin-left: 40px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 25vw;
+  width: 65%;
+}
+
+.search {
+  position: absolute;
+}
+
+/* CORRIGÉ : le padding remplace .input1::placeholder (ignoré) */
+.input1 {
+  padding-left: 32px;
+}
+
+.tags > h4 {
+  margin-bottom: 15px;
+}
+
+.tags {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tags > div > label {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: start;
+  align-items: center;
+  gap: 9px;
+}
+
+main {
+  min-height: 90vh;
+  display: flex;
+}
+
+.choice {
+  background-color: var(--background-color-first);
+  padding: 15px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 20%;
+}
+
+.archived {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+  width: 98%;
+  margin-left: 5px;
+}
+
+.home {
+  background-color: var(--background-home-btn);
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+  padding: 7px;
+  width: 100%;
+  border-radius: 5px;
+}
+
+#AllBookMarks {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--background-home-btn);
+  padding: 40px;
+}
+
+#AllBookMarks h2 {
+  margin-bottom: 20px;
+}
+
+#bookMarks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  height: 90vh;
+  gap: 20px;
+}
+
+#bookMarks > div {
+  background-color: white;
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#bookMarks img {
+  display: block;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+hr {
+  width: 99%;
+}
+
+.sect1 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.H,
+.archiv {
+  border: none;
+}
+
+.archiv {
+  background: none;
+}
