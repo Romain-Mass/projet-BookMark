@@ -15,6 +15,7 @@
 body {
   min-height: 100vh;
   background-color: var(--background-color-all);
+  position: fixed;
 }
 
 header {
@@ -23,6 +24,7 @@ header {
   align-items: center;
   background-color: var(--background-color-first);
   height: 10vh;
+  width: 129.5%;
 }
 
 .title {
@@ -49,7 +51,6 @@ header {
   position: absolute;
 }
 
-/* CORRIGÉ : le padding remplace .input1::placeholder (ignoré) */
 .input1 {
   padding-left: 32px;
 }
@@ -83,7 +84,8 @@ main {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: 20%;
+  width: 30%;
+  height: 90vh;
 }
 
 .archived {
@@ -111,6 +113,8 @@ main {
   min-width: 0;
   background-color: var(--background-home-btn);
   padding: 40px;
+  height: 90vh;
+  width: 100%;
 }
 
 #AllBookMarks h2 {
@@ -120,8 +124,10 @@ main {
 #bookMarks {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  height: 90vh;
+  /* height: 90vh; */
   gap: 20px;
+  scroll-margin-top: 20px;
+  width: 100%;
 }
 
 #bookMarks > div {
@@ -132,7 +138,7 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 30px;
 }
 
 #bookMarks img {
