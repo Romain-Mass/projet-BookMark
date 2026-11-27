@@ -23,8 +23,8 @@ header {
   flex-direction: row;
   align-items: center;
   background-color: var(--background-color-first);
-  height: 10vh;
-  width: 129.5%;
+  height: 6vh;
+  width: 100%;
 }
 
 .title {
@@ -84,8 +84,8 @@ main {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: 30%;
-  height: 90vh;
+  width: 17%;
+  height: 94vh;
 }
 
 .archived {
@@ -94,7 +94,7 @@ main {
   justify-content: start;
   gap: 10px;
   width: 98%;
-  margin-left: 5px;
+  margin-left: 12px;
 }
 
 .home {
@@ -122,9 +122,9 @@ main {
 }
 
 #bookMarks {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  /* height: 90vh; */
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
   gap: 20px;
   scroll-margin-top: 20px;
   width: 100%;
@@ -136,9 +136,16 @@ main {
   border-radius: 12px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   gap: 30px;
+  width: 32%;
+}
+
+#bookMarks > div > .sect1 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 10px;
 }
 
 #bookMarks img {
@@ -155,13 +162,6 @@ a {
 
 hr {
   width: 99%;
-}
-
-.sect1 {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
 }
 
 .titles {
