@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home</title>
-    <link rel="stylesheet" href="styles.css?v=1.0" />
+    <link rel="stylesheet" href="styles.css" />
 
     <script>
       const MAX_TENTATIVES = 10;
@@ -80,14 +80,13 @@
       <div class="header-left">
         <div class="head-left">
           <img class="search" src="assets/Search Icon.svg" alt="01" />
-          <input class="input1" type="text" placeholder="Search by title..." />
+          <input id="input1" type="text" placeholder="Search by title..." />
         </div>
         <div class="head-right">
-          <button>Inscription</button>
-          <button>Se connecter</button>
-          <button>
+          <button class="btn sign">Sign up</button>
+          <button class="btn log">Log in</button>
+          <button class="btn add">
             <svg
-              class="addBook"
               width="20"
               height="20"
               viewBox="0 0 20 20"
@@ -167,9 +166,9 @@
             </label>
           </div>
           <div class="2">
-            <label for="compat">
+            <label for="compatibility">
               Compatibility
-              <input type="checkbox" name="compat" id="compatibility" />
+              <input type="checkbox" name="compatibility" id="compatibility" />
             </label>
           </div>
           <div class="3">
@@ -221,7 +220,7 @@
             </label>
           </div>
           <div class="11">
-            <label for="pref">
+            <label for="perform">
               Performance
               <input type="checkbox" name="perform" id="perform" />
             </label>
@@ -251,24 +250,97 @@
             </label>
           </div>
           <div class="16">
-            <label for="tutos">
+            <label for="tuto">
               Tutorial
               <input type="checkbox" name="tuto" id="tuto" />
             </label>
           </div>
         </section>
       </section>
+
       <section id="AllBookMarks">
-        <h2>All bookmarks</h2>
+        <div class="head1">
+          <h2>All bookmarks</h2>
+          <button class="sort" name="sort">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14.1667 3.33334V16.6667M17.5 13.3333L14.1667 16.6667L10.8333 13.3333M5.83333 16.6667V3.33334M9.16667 6.66668L5.83333 3.33334L2.5 6.66668"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#051513"
+              />
+            </svg>
+            <span>Sort By</span>
+          </button>
+          <div class="select">
+            <p>
+              <a href="#">Recently added</a>
+              <span><img src="assets/Check Icon.svg" alt="" /></span>
+            </p>
+            <p><a href="#">Recently visited</a></p>
+            <p><a href="#">Most visited</a></p>
+          </div>
+        </div>
         <div id="bookMarks">
           <div class="book1">
             <div class="sect1">
-              <img src="bookMarks/Logo.svg" alt="1" />
-              <div class="titles">
-                <h3>Frontend Mentor</h3>
-                <h6>frontendmentor.io</h6>
+              <div id="left">
+                <img src="bookMarks/Logo.svg" alt="1" />
+                <div class="titles">
+                  <h3>Frontend Mentor</h3>
+                  <h6>frontendmentor.io</h6>
+                </div>
               </div>
-              <button>
+
+              <dialog class="dialog1">
+                <button class="btn-close">
+                  <img src="bookMarks/x-close.svg" alt="left-add" />
+                </button>
+
+                <div class="head-dialog">
+                  <h2>Add a bookmark</h2>
+                  <p>
+                    Save a link with details to keep your collection organized.
+                    We extract the favicon automatically from the URL.
+                  </p>
+                </div>
+
+                <form method="dialog">
+                  <label>
+                    Title *
+                    <input type="text" id="titre" />
+                  </label>
+                  <label>
+                    Description *
+                    <textarea name="description" id="description"></textarea>
+                  </label>
+                  <label>
+                    Website URL *
+                    <input type="text" id="url" />
+                  </label>
+                  <label>
+                    Tags *
+                    <input
+                      id="tag"
+                      type="text"
+                      placeholder="e.g. Design, Learning, Tools"
+                    />
+                  </label>
+                  <div class="buttons">
+                    <button class="btn-cancel" type="button">Cancel</button>
+                    <button class="btn-add" type="submit">Add Bookmark</button>
+                  </div>
+                </form>
+              </dialog>
+
+              <button class="Dots">
                 <img class="dots" src="assets/dots-vertical.svg" alt="" />
               </button>
             </div>
@@ -284,32 +356,37 @@
               <p>Community</p>
             </div>
             <div class="end">
-              <div class="spans">
-                <img class="img-end" src="bookMarks/eye.svg" alt="views" />
-								<p>47</p>
+              <div class="Span">
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/eye.svg" alt="views" />
+                  <p>47</p>
+                </div>
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/clock.svg" alt="time" />
+                  <p>23 <span>Sep</span></p>
+                </div>
+                <div class="spans">
+                  <img
+                    class="img-end"
+                    src="bookMarks/calendar.svg"
+                    alt="calendar"
+                  />
+                  <p>15 <span>Jan</span></p>
+                </div>
               </div>
-              <div class="spans">
-                <img class="img-end" src="bookMarks/clock.svg" alt="time" />
-								<p>23 Sep</p>
-              </div>
-              <div class="spans">
-                <img
-                  class="img-end"
-                  src="bookMarks/calendar.svg"
-                  alt="calendar"
-                />
-								<p>15 Jan</p>
-              </div>
+              <img class="pin pined" src="bookMarks/Pinned.svg" alt="" />
             </div>
           </div>
           <div class="book2">
             <div class="sect1">
-              <img src="bookMarks/Logo-1.svg" alt="2" />
-              <div class="titles">
-                <h3>MDN Web Docs</h3>
-                <h6>developer.mozilla.org</h6>
+              <div id="left">
+                <img src="bookMarks/Logo-1.svg" alt="2" />
+                <div class="titles">
+                  <h3>MDN Web Docs</h3>
+                  <h6>developer.mozilla.org</h6>
+                </div>
               </div>
-              <button>
+              <button class="Dots">
                 <img class="dots" src="assets/dots-vertical.svg" alt="" />
               </button>
             </div>
@@ -327,23 +404,37 @@
             </div>
 
             <div class="end">
-              <img class="img-end" src="bookMarks/eye.svg" alt="views" />
-              <img class="img-end" src="bookMarks/clock.svg" alt="time" />
-              <img
-                class="img-end"
-                src="bookMarks/calendar.svg"
-                alt="calendar"
-              />
+              <div class="Span">
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/eye.svg" alt="views" />
+                  <p>152</p>
+                </div>
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/clock.svg" alt="time" />
+                  <p>24 <span>Sep</span></p>
+                </div>
+                <div class="spans">
+                  <img
+                    class="img-end"
+                    src="bookMarks/calendar.svg"
+                    alt="calendar"
+                  />
+                  <p>10 <span>Jan</span></p>
+                </div>
+              </div>
+              <img class="pin pined" src="bookMarks/Pinned.svg" alt="" />
             </div>
           </div>
           <div class="book3">
             <div class="sect1">
-              <img src="bookMarks/Logo-2.svg" alt="3" />
-              <div class="titles">
-                <h3>React Docs</h3>
-                <h6>react.dev</h6>
+              <div id="left">
+                <img src="bookMarks/Logo-2.svg" alt="3" />
+                <div class="titles">
+                  <h3>React Docs</h3>
+                  <h6>react.dev</h6>
+                </div>
               </div>
-              <button>
+              <button class="Dots">
                 <img class="dots" src="assets/dots-vertical.svg" alt="" />
               </button>
             </div>
@@ -359,23 +450,36 @@
             </div>
 
             <div class="end">
-              <img class="img-end" src="bookMarks/eye.svg" alt="views" />
-              <img class="img-end" src="bookMarks/clock.svg" alt="time" />
-              <img
-                class="img-end"
-                src="bookMarks/calendar.svg"
-                alt="calendar"
-              />
+              <div class="Span">
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/eye.svg" alt="views" />
+                  <p>0</p>
+                </div>
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/clock.svg" alt="time" />
+                  <p>Never</p>
+                </div>
+                <div class="spans">
+                  <img
+                    class="img-end"
+                    src="bookMarks/calendar.svg"
+                    alt="calendar"
+                  />
+                  <p>20 <span>Feb</span></p>
+                </div>
+              </div>
             </div>
           </div>
           <div class="book4">
             <div class="sect1">
-              <img src="bookMarks/Logo-3.svg" alt="4" />
-              <div class="titles">
-                <h3>Claude</h3>
-                <h6>claude.ai</h6>
+              <div id="left">
+                <img src="bookMarks/Logo-3.svg" alt="4" />
+                <div class="titles">
+                  <h3>Claude</h3>
+                  <h6>claude.ai</h6>
+                </div>
               </div>
-              <button>
+              <button class="Dots">
                 <img class="dots" src="assets/dots-vertical.svg" alt="" />
               </button>
             </div>
@@ -392,23 +496,36 @@
             </div>
 
             <div class="end">
-              <img class="img-end" src="bookMarks/eye.svg" alt="views" />
-              <img class="img-end" src="bookMarks/clock.svg" alt="time" />
-              <img
-                class="img-end"
-                src="bookMarks/calendar.svg"
-                alt="calendar"
-              />
+              <div class="Span">
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/eye.svg" alt="views" />
+                  <p>73</p>
+                </div>
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/clock.svg" alt="time" />
+                  <p>23 <span>Sep</span></p>
+                </div>
+                <div class="spans">
+                  <img
+                    class="img-end"
+                    src="bookMarks/calendar.svg"
+                    alt="calendar"
+                  />
+                  <p>18 <span>Feb</span></p>
+                </div>
+              </div>
             </div>
           </div>
           <div class="book5">
             <div class="sect1">
-              <img src="bookMarks/Logo-4.svg" alt="5" />
-              <div class="titles">
-                <h3>Web.dev</h3>
-                <h6>web.dev</h6>
+              <div id="left">
+                <img src="bookMarks/Logo-4.svg" alt="5" />
+                <div class="titles">
+                  <h3>Web.dev</h3>
+                  <h6>web.dev</h6>
+                </div>
               </div>
-              <button>
+              <button class="Dots">
                 <img class="dots" src="assets/dots-vertical.svg" alt="" />
               </button>
             </div>
@@ -424,23 +541,36 @@
             </div>
 
             <div class="end">
-              <img class="img-end" src="bookMarks/eye.svg" alt="views" />
-              <img class="img-end" src="bookMarks/clock.svg" alt="time" />
-              <img
-                class="img-end"
-                src="bookMarks/calendar.svg"
-                alt="calendar"
-              />
+              <div class="Span">
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/eye.svg" alt="views" />
+                  <p>15</p>
+                </div>
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/clock.svg" alt="time" />
+                  <p>16 <span>Aug</span></p>
+                </div>
+                <div class="spans">
+                  <img
+                    class="img-end"
+                    src="bookMarks/calendar.svg"
+                    alt="calendar"
+                  />
+                  <p>15 <span>Feb</span></p>
+                </div>
+              </div>
             </div>
           </div>
           <div class="book6">
             <div class="sect1">
-              <img src="bookMarks/Logo-5.svg" alt="6" />
-              <div class="titles">
-                <h3>Tailwind CSS</h3>
-                <h6>tailwindcss.com</h6>
+              <div id="left">
+                <img src="bookMarks/Logo-5.svg" alt="6" />
+                <div class="titles">
+                  <h3>Tailwind CSS</h3>
+                  <h6>tailwindcss.com</h6>
+                </div>
               </div>
-              <button>
+              <button class="Dots">
                 <img class="dots" src="assets/dots-vertical.svg" alt="" />
               </button>
             </div>
@@ -456,23 +586,36 @@
             </div>
 
             <div class="end">
-              <img class="img-end" src="bookMarks/eye.svg" alt="views" />
-              <img class="img-end" src="bookMarks/clock.svg" alt="time" />
-              <img
-                class="img-end"
-                src="bookMarks/calendar.svg"
-                alt="calendar"
-              />
+              <div class="Span">
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/eye.svg" alt="views" />
+                  <p>47</p>
+                </div>
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/clock.svg" alt="time" />
+                  <p>23 <span>Sep</span></p>
+                </div>
+                <div class="spans">
+                  <img
+                    class="img-end"
+                    src="bookMarks/calendar.svg"
+                    alt="calendar"
+                  />
+                  <p>15 <span>Jan</span></p>
+                </div>
+              </div>
             </div>
           </div>
           <div class="book7">
             <div class="sect1">
-              <img src="bookMarks/Logo-6.svg" alt="7" />
-              <div class="titles">
-                <h3>Dev.to</h3>
-                <h6>dev.to</h6>
+              <div id="left">
+                <img src="bookMarks/Logo-6.svg" alt="7" />
+                <div class="titles">
+                  <h3>Dev.to</h3>
+                  <h6>dev.to</h6>
+                </div>
               </div>
-              <button>
+              <button class="Dots">
                 <img class="dots" src="assets/dots-vertical.svg" alt="" />
               </button>
             </div>
@@ -488,23 +631,36 @@
             </div>
 
             <div class="end">
-              <img class="img-end" src="bookMarks/eye.svg" alt="views" />
-              <img class="img-end" src="bookMarks/clock.svg" alt="time" />
-              <img
-                class="img-end"
-                src="bookMarks/calendar.svg"
-                alt="calendar"
-              />
+              <div class="Span">
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/eye.svg" alt="views" />
+                  <p>47</p>
+                </div>
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/clock.svg" alt="time" />
+                  <p>23 <span>Sep</span></p>
+                </div>
+                <div class="spans">
+                  <img
+                    class="img-end"
+                    src="bookMarks/calendar.svg"
+                    alt="calendar"
+                  />
+                  <p>15 <span>Jan</span></p>
+                </div>
+              </div>
             </div>
           </div>
           <div class="book8">
             <div class="sect1">
-              <img src="bookMarks/Logo-7.svg" alt="8" />
-              <div class="titles">
-                <h3>Javascript.info</h3>
-                <h6>javascript.info</h6>
+              <div id="left">
+                <img src="bookMarks/Logo-7.svg" alt="8" />
+                <div class="titles">
+                  <h3>Javascript.info</h3>
+                  <h6>javascript.info</h6>
+                </div>
               </div>
-              <button>
+              <button class="Dots">
                 <img class="dots" src="assets/dots-vertical.svg" alt="" />
               </button>
             </div>
@@ -518,24 +674,38 @@
               <p>Tutorial</p>
               <p>Learning</p>
             </div>
+
             <div class="end">
-              <img class="img-end" src="bookMarks/eye.svg" alt="views" />
-              <img class="img-end" src="bookMarks/clock.svg" alt="time" />
-              <img
-                class="img-end"
-                src="bookMarks/calendar.svg"
-                alt="calendar"
-              />
+              <div class="Span">
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/eye.svg" alt="views" />
+                  <p>47</p>
+                </div>
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/clock.svg" alt="time" />
+                  <p>23 <span>Sep</span></p>
+                </div>
+                <div class="spans">
+                  <img
+                    class="img-end"
+                    src="bookMarks/calendar.svg"
+                    alt="calendar"
+                  />
+                  <p>15 <span>Jan</span></p>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="book9">
+          <div class="book10">
             <div class="sect1">
-              <img src="bookMarks/Logo-8.svg" alt="9" />
-              <div class="titles">
-                <h3>freeCodeCamp</h3>
-                <h6>freecodecamp.org</h6>
+              <div id="left">
+                <img src="bookMarks/Logo-8.svg" alt="9" />
+                <div class="titles">
+                  <h3>freeCodeCamp</h3>
+                  <h6>freecodecamp.org</h6>
+                </div>
               </div>
-              <button>
+              <button class="Dots">
                 <img class="dots" src="assets/dots-vertical.svg" alt="" />
               </button>
             </div>
@@ -552,17 +722,74 @@
             </div>
 
             <div class="end">
-              <img class="img-end" src="bookMarks/eye.svg" alt="views" />
-              <img class="img-end" src="bookMarks/clock.svg" alt="time" />
-              <img
-                class="img-end"
-                src="bookMarks/calendar.svg"
-                alt="calendar"
-              />
+              <div class="Span">
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/eye.svg" alt="views" />
+                  <p>47</p>
+                </div>
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/clock.svg" alt="time" />
+                  <p>23 <span>Sep</span></p>
+                </div>
+                <div class="spans">
+                  <img
+                    class="img-end"
+                    src="bookMarks/calendar.svg"
+                    alt="calendar"
+                  />
+                  <p>15 <span>Jan</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="book9">
+            <div class="sect1">
+              <div id="left">
+                <img src="bookMarks/Logo copy.svg" alt="10" />
+                <div class="titles">
+                  <h3>Flexbox Froggy</h3>
+                  <h6>flexboxfroggy.com</h6>
+                </div>
+              </div>
+              <button class="Dots">
+                <img class="dots" src="assets/dots-vertical.svg" alt="" />
+              </button>
+            </div>
+            <hr />
+            <p>
+              A game where you help Froggy and friends by writing CSS flexbox
+              code.
+            </p>
+            <div class="Tag">
+              <p>CSS</p>
+              <p>Practice</p>
+              <p>Layout</p>
+            </div>
+
+            <div class="end">
+              <div class="Span">
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/eye.svg" alt="views" />
+                  <p>12</p>
+                </div>
+                <div class="spans">
+                  <img class="img-end" src="bookMarks/clock.svg" alt="time" />
+                  <p>12 <span>Jun</span></p>
+                </div>
+                <div class="spans">
+                  <img
+                    class="img-end"
+                    src="bookMarks/calendar.svg"
+                    alt="calendar"
+                  />
+                  <p>01 <span>Feb</span></p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
     </main>
+    <script src="app.js"></script>
   </body>
 </html>

@@ -4,6 +4,8 @@
   --background-color-all: #e8f0ef;
   --background-color-first: #ffffff;
   --background-home: #e8f0ef;
+  --colors-neutral-1: #c0cfcc;
+  --button-color-header: #014745;
 }
 
 * {
@@ -14,8 +16,13 @@
 
 body {
   min-height: 100vh;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   background-color: var(--background-color-all);
   position: fixed;
+  top: 0;
+  left: 0;
 }
 
 header {
@@ -43,16 +50,64 @@ header {
 .header-left {
   display: flex;
   align-items: center;
-  gap: 25vw;
-  width: 65%;
+  gap: 44vw;
+  width: 150%;
+}
+
+.head-left {
+  padding: 3px;
 }
 
 .search {
   position: absolute;
+  top: 13px;
+  left: 23.8vw;
 }
 
-.input1 {
+.head-right {
+  display: flex;
+  flex-direction: row;
+  gap: 7px;
+}
+
+.btn {
+  background-color: var(--button-color-header);
+  color: var(--background-color-first);
+  font-family: 'Manrope';
+  border: none;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.add {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+#input1 {
   padding-left: 32px;
+  border-radius: 7px;
+  width: 134%;
+  height: 4vh;
+  border: 1px solid var(--colors-neutral-1);
+}
+
+.select {
+  display: none;
+  position: absolute;
+  top: 125px;
+  right: 40px;
+  flex-direction: column;
+  background-color: var(--background-color-first);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.select p {
+  display: flex;
+  gap: 10px;
 }
 
 .tags > h4 {
@@ -74,7 +129,8 @@ header {
 }
 
 main {
-  min-height: 90vh;
+  flex: 1;
+  min-height: 0;
   display: flex;
 }
 
@@ -110,6 +166,7 @@ main {
 
 #AllBookMarks {
   flex: 1;
+  overflow-y: auto;
   min-width: 0;
   background-color: var(--background-home);
   padding: 40px;
@@ -117,8 +174,19 @@ main {
   width: 100%;
 }
 
-#AllBookMarks h2 {
+#AllBookMarks > .head1 {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: space-between;
   margin-bottom: 20px;
+}
+
+.sort {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
 }
 
 #bookMarks {
@@ -138,13 +206,14 @@ main {
   flex-direction: column;
   gap: 10px;
   width: 32%;
+  min-height: 30vh;
 }
 
 #bookMarks > div > .sect1 {
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: space-between;
   gap: 10px;
 }
 
@@ -191,6 +260,13 @@ hr {
   border-radius: 4px;
 }
 
+.Span {
+  display: flex;
+  flex-direction: row;
+  margin-top: 15px;
+  gap: 15px;
+}
+
 .spans {
   display: flex;
   gap: 5px;
@@ -199,11 +275,39 @@ hr {
 .end {
   display: flex;
   flex-direction: row;
+  justify-content: space-between;
   border-top: 1px solid #dde9e7;
-  border-top-width: 100%;
   gap: 10px;
 }
 
+/* .hr {
+  height: 1px;
+  border-color: #dde9e7;
+  background-color: #dde9e7;
+  width: 109%;
+  margin-left: -16px;
+} */
+
 #bookMarks .img-end {
   height: 3vh;
+}
+
+#bookMarks .pin {
+  height: 3.5vh;
+  margin-top: 13px;
+  align-self: center;
+}
+
+#left {
+  display: flex;
+  flex-direction: row;
+  gap: 13px;
+}
+
+.Dots {
+  background-color: white;
+  border: 1px solid var(--colors-neutral-1);
+  padding: 6px 7px 5px 7px;
+  margin-right: 5px;
+  border-radius: 8px;
 }
