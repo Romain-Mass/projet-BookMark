@@ -50,13 +50,29 @@ btncCeate.addEventListener('submit', () => {
   const pin = document.createElement('img');
   const spanMonth = document.createElement('span');
 
+  img1.setAttribute('alt', 'logo');
+  img2.setAttribute('alt', 'dots');
+
+  btnDots.classList.add('Dots');
+  img2.classList.add('dots');
+
   h3.textContent = titre.value;
   h6.textContent = URL.value;
   para1.textContent = desc.value;
-  img2.setAttribute(scr);
 
+  tag1.textContent = tags.value;
+
+  Sect.classList.add('sect1');
+  Tags.classList.add('Tag');
+
+  img2.src = './assets/dots-vertical.svg';
+
+  btnDots.appendChild(img2);
+
+  Sect.append(img1, titles, btnDots);
   titles.append(h3, h6);
-  card.append(titles, desc);
+  Tags.append(tag1);
+  card.append(Sect, hr, para1, Tags);
   test.appendChild(card);
 
   return test;
