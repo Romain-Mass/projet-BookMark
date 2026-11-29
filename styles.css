@@ -302,6 +302,11 @@ hr {
   display: flex;
   flex-direction: row;
   gap: 13px;
+  width: 100%;
+}
+
+#left > img {
+  min-width: 20%;
 }
 
 .Dots {
@@ -310,4 +315,29 @@ hr {
   padding: 6px 7px 5px 7px;
   margin-right: 5px;
   border-radius: 8px;
+}
+
+.dialog1 > .btn-close {
+  align-self: end;
+}
+
+.dialog1 {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-left: 30vw;
+  margin-top: 20px;
+  width: 40%;
+  border: none;
+  border-radius: 16px;
+}
+
+.dialog1::backdrop {
+  background: #131313b2;
+}
+
+.dialog1 > form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
