@@ -33,7 +33,7 @@ const bookMarks = [
     description:
       'The library for web and native user interfaces. Build user interfaces out of individual pieces called components.',
     tags: ['JavaScript', 'Framework', 'Reference'],
-    views: O,
+    views: 0,
     lastVisited: 'Never',
     created: '20 Feb',
     pinned: false,
@@ -117,7 +117,8 @@ const bookMarks = [
   },
 ];
 
-let count = 0;
+localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
+const saved = JSON.parse(localStorage.getItem('bookmarks'));
 
 const test = document.getElementById('bookMarks');
 
@@ -143,6 +144,33 @@ cancel1.addEventListener('click', () => {
 });
 
 btncCeate.addEventListener('submit', () => {
+  const nouveau = {
+    title: titre.value,
+    url: URL.value,
+    description: desc.value,
+    tags: tags.value
+      .split(',')
+      .map((t) => t.trim())
+      .filter((t) => t !== ''),
+    views: 0,
+    lastVisited: 'Never',
+    created: '30 Nov',
+    pinned: false,
+  };
+
+  bookMarks.push(nouveau);
+  createCard(nouveau);
+
+  dialogAdd.style.display = 'none';
+  dialogAdd.close();
+  btncCeate.reset();
+});
+
+const btnVisit = document.querySelector('.Dots');
+
+// btnVisit.addEventListener('click', () => {});
+
+function createCard(bookMark) {
   const card = document.createElement('div');
   const Sect = document.createElement('div');
   const left1 = document.createElement('div');
@@ -177,15 +205,16 @@ btncCeate.addEventListener('submit', () => {
   btnDots.classList.add('Dots');
   img2.classList.add('dots');
 
-  h3.textContent = titre.value;
-  h6.textContent = URL.value;
-  para1.textContent = desc.value;
+  h3.textContent = bookMark.title;
+  h6.textContent = bookMark.url;
+  para1.textContent = bookMark.description;
 
   end.classList.add('end');
   Span.classList.add('Span');
 
-  span1.textContent = count;
-  span2.textContent = 'Never';
+  span1.textContent = bookMark.views;
+  span2.textContent = bookMark.lastVisited;
+  span3.textContent = bookMark.created;
 
   img3.src = './bookMarks/eye.svg';
   img4.src = './bookMarks/clock.svg';
@@ -198,9 +227,10 @@ btncCeate.addEventListener('submit', () => {
   pin.classList.add('pin');
   pin.classList.add('pinned');
 
-  img1.src = 'https://www.google.com/s2/favicons?domain=' + URL.value;
+  img1.src =
+    'https://www.google.com/s2/favicons?domain=' + bookMark.url + '&sz=64';
 
-  tags.textContent = tags.value
+  tags.value
     .split(',')
     .map((t) => t.trim())
     .filter((t) => t !== '')
@@ -218,21 +248,17 @@ btncCeate.addEventListener('submit', () => {
 
   btnDots.appendChild(img2);
 
-  end.append(Span);
-  Span.append(img3, span1, img4, span2, img5);
+  end.append(Span, pin);
+  Span.append(img3, span1, img4, span2, img5, span3);
   left1.append(img1, titles);
 
   Sect.append(left1, btnDots);
   titles.append(h3, h6);
   card.append(Sect, hr, para1, Tags, end);
-  test.appendChild(card);
 
-  dialogAdd.close();
-  dialogAdd.style.display = 'none';
+  test.append(card);
+}
 
-  btncCeate.reset();
+document.addEventListener('DOMContentLoaded', () => {
+  bookMarks.forEach((b) => createCard(b));
 });
-
-const btnVisit = document.querySelector('.Dots');
-
-btnVisit.addEventListener('click', () => {});
