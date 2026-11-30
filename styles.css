@@ -207,6 +207,7 @@ main {
   gap: 10px;
   width: 32%;
   min-height: 30vh;
+  box-shadow: 0px 2px 4px 0px #1515150f;
 }
 
 #bookMarks > div > .sect1 {
@@ -340,4 +341,23 @@ hr {
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.visits {
+  background-color: var(--background-color-first);
+  width: 10%;
+  padding: 10px;
+  border-radius: 8px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  position: absolute;
+  left: 33vw;
+  top: 14vw;
+  box-shadow: 0px 6px 14px 0px #2226271a;
+}
+
+.visits > p {
+  display: flex;
+  gap: 5px;
 }

@@ -4,6 +4,130 @@ const btnClose = document.querySelector('.btn-close');
 const cancel1 = document.querySelector('.btn-cancel');
 const btncCeate = document.querySelector('form');
 
+const bookMarks = [
+  {
+    title: 'Frontend Mentor',
+    url: 'frontendmentor.io',
+    description:
+      'Improve your front-end coding skills by building real projects. Solve real-world HTML, CSS and JavaScript challenges whilst working to professional designs.',
+    tags: ['Practice', 'Learning', 'Community'],
+    views: 47,
+    lastVisited: '23 Sep',
+    created: '15 Jan',
+    pinned: true,
+  },
+  {
+    title: 'MDN Web Docs',
+    url: 'developer.mozilla.org',
+    description:
+      'Improve your front-end coding skills by building real projects. Solve real-world HTML, CSS and JavaScript challenges whilst working to professional designs.',
+    tags: ['Practice', 'Learning', 'Community'],
+    views: 47,
+    lastVisited: '23 Sep',
+    created: '15 Jan',
+    pinned: true,
+  },
+  {
+    title: 'Frontend Mentor',
+    url: 'frontendmentor.io',
+    description:
+      'Improve your front-end coding skills by building real projects. Solve real-world HTML, CSS and JavaScript challenges whilst working to professional designs.',
+    tags: ['Practice', 'Learning', 'Community'],
+    views: 47,
+    lastVisited: '23 Sep',
+    created: '15 Jan',
+    pinned: true,
+  },
+  {
+    title: 'Frontend Mentor',
+    url: 'frontendmentor.io',
+    description:
+      'Improve your front-end coding skills by building real projects. Solve real-world HTML, CSS and JavaScript challenges whilst working to professional designs.',
+    tags: ['Practice', 'Learning', 'Community'],
+    views: 47,
+    lastVisited: '23 Sep',
+    created: '15 Jan',
+    pinned: true,
+  },
+  {
+    title: 'Frontend Mentor',
+    url: 'frontendmentor.io',
+    description:
+      'Improve your front-end coding skills by building real projects. Solve real-world HTML, CSS and JavaScript challenges whilst working to professional designs.',
+    tags: ['Practice', 'Learning', 'Community'],
+    views: 47,
+    lastVisited: '23 Sep',
+    created: '15 Jan',
+    pinned: true,
+  },
+  {
+    title: 'Frontend Mentor',
+    url: 'frontendmentor.io',
+    description:
+      'Improve your front-end coding skills by building real projects. Solve real-world HTML, CSS and JavaScript challenges whilst working to professional designs.',
+    tags: ['Practice', 'Learning', 'Community'],
+    views: 47,
+    lastVisited: '23 Sep',
+    created: '15 Jan',
+    pinned: true,
+  },
+  {
+    title: 'Frontend Mentor',
+    url: 'frontendmentor.io',
+    description:
+      'Improve your front-end coding skills by building real projects. Solve real-world HTML, CSS and JavaScript challenges whilst working to professional designs.',
+    tags: ['Practice', 'Learning', 'Community'],
+    views: 47,
+    lastVisited: '23 Sep',
+    created: '15 Jan',
+    pinned: true,
+  },
+  {
+    title: 'Frontend Mentor',
+    url: 'frontendmentor.io',
+    description:
+      'Improve your front-end coding skills by building real projects. Solve real-world HTML, CSS and JavaScript challenges whilst working to professional designs.',
+    tags: ['Practice', 'Learning', 'Community'],
+    views: 47,
+    lastVisited: '23 Sep',
+    created: '15 Jan',
+    pinned: true,
+  },
+  {
+    title: 'Frontend Mentor',
+    url: 'frontendmentor.io',
+    description:
+      'Improve your front-end coding skills by building real projects. Solve real-world HTML, CSS and JavaScript challenges whilst working to professional designs.',
+    tags: ['Practice', 'Learning', 'Community'],
+    views: 47,
+    lastVisited: '23 Sep',
+    created: '15 Jan',
+    pinned: true,
+  },
+  {
+    title: 'Frontend Mentor',
+    url: 'frontendmentor.io',
+    description:
+      'Improve your front-end coding skills by building real projects. Solve real-world HTML, CSS and JavaScript challenges whilst working to professional designs.',
+    tags: ['Practice', 'Learning', 'Community'],
+    views: 47,
+    lastVisited: '23 Sep',
+    created: '15 Jan',
+    pinned: true,
+  },
+  {
+    title: 'Frontend Mentor',
+    url: 'frontendmentor.io',
+    description:
+      'Improve your front-end coding skills by building real projects. Solve real-world HTML, CSS and JavaScript challenges whilst working to professional designs.',
+    tags: ['Practice', 'Learning', 'Community'],
+    views: 47,
+    lastVisited: '23 Sep',
+    created: '15 Jan',
+    pinned: true,
+  },
+];
+
 let count = 0;
 
 const test = document.getElementById('bookMarks');
@@ -72,6 +196,7 @@ btncCeate.addEventListener('submit', () => {
   Span.classList.add('Span');
 
   span1.textContent = count;
+  span2.textContent = 'Never';
 
   img3.src = './bookMarks/eye.svg';
   img4.src = './bookMarks/clock.svg';
@@ -104,8 +229,8 @@ btncCeate.addEventListener('submit', () => {
 
   btnDots.appendChild(img2);
 
-  end.append(Span, pin);
-  Span.append(img3, span1, img4, img5);
+  end.append(Span);
+  Span.append(img3, span1, img4, span2, img5);
   left1.append(img1, titles);
 
   Sect.append(left1, btnDots);
