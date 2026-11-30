@@ -4,6 +4,11 @@ const btnClose = document.querySelector('.btn-close');
 const cancel1 = document.querySelector('.btn-cancel');
 const btncCeate = document.querySelector('form');
 
+const visit = document.querySelector('.visits');
+
+const btnSort = document.querySelector('.sort');
+const selections = document.querySelector('.select');
+
 const bookMarks = [
   {
     title: 'Frontend Mentor',
@@ -66,9 +71,9 @@ const bookMarks = [
     description:
       'A utility-first CSS framework for rapidly building modern websites without ever leaving your HTML.',
     tags: ['CSS', 'Framework', 'Tools'],
-    views: 47,
-    lastVisited: '23 Sep',
-    created: '15 Jan',
+    views: 52,
+    lastVisited: '19 Sep',
+    created: '12 Feb',
     pinned: false,
   },
   {
@@ -77,9 +82,9 @@ const bookMarks = [
     description:
       'A constructive and inclusive social network for software developers. Share knowledge and grow your career.',
     tags: ['Community', 'Learning', 'Tips'],
-    views: 47,
-    lastVisited: '23 Sep',
-    created: '15 Jan',
+    views: 19,
+    lastVisited: '21 Sep',
+    created: '10 Feb',
     pinned: false,
   },
   {
@@ -88,9 +93,9 @@ const bookMarks = [
     description:
       'The Modern JavaScript Tutorial. How it’s done now. From the basics to advanced topics with simple, but detailed explanations.',
     tags: ['Javascript', 'Tutorial', 'Learning'],
-    views: 47,
-    lastVisited: '23 Sep',
-    created: '15 Jan',
+    views: 41,
+    lastVisited: '15 Sep',
+    created: '08 Feb',
     pinned: false,
   },
   {
@@ -99,9 +104,9 @@ const bookMarks = [
     description:
       'Learn to code for free. Build projects. Earn certifications. An open source community that helps you learn to code with free online courses and certifications.',
     tags: ['Learing', 'Practice', 'Community'],
-    views: 47,
-    lastVisited: '23 Sep',
-    created: '15 Jan',
+    views: 28,
+    lastVisited: '30 Aug',
+    created: '05 Feb',
     pinned: false,
   },
   {
@@ -111,11 +116,19 @@ const bookMarks = [
       'A game where you help Froggy and friends by writing CSS flexbox code.',
     tags: ['CSS', 'Practice', 'Community'],
     views: 12,
-    lastVisited: '23 Sep',
-    created: '15 Jan',
+    lastVisited: '12 Jun',
+    created: '01 Feb',
     pinned: false,
   },
 ];
+
+btnSort.addEventListener('click', () => {
+  if (selections.style.display === 'none') {
+    selections.style.display = 'flex';
+  } else {
+    selections.style.display = 'none';
+  }
+});
 
 localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
 const saved = JSON.parse(localStorage.getItem('bookmarks'));
@@ -166,9 +179,11 @@ btncCeate.addEventListener('submit', () => {
   btncCeate.reset();
 });
 
-const btnVisit = document.querySelector('.Dots');
+const btnVisit = document.querySelector('.dots');
 
-// btnVisit.addEventListener('click', () => {});
+// btnVisit.addEventListener('click', () => {
+//   visit.style.display = 'flex';
+// });
 
 function createCard(bookMark) {
   const card = document.createElement('div');

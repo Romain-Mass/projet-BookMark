@@ -100,6 +100,7 @@ header {
   top: 125px;
   right: 40px;
   flex-direction: column;
+  gap: 5px;
   background-color: var(--background-color-first);
   padding: 10px;
   border-radius: 8px;
@@ -107,7 +108,8 @@ header {
 
 .select p {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 30px;
 }
 
 .tags > h4 {
