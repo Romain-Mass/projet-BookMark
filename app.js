@@ -1,3 +1,10 @@
+const test = document.getElementById('bookMarks');
+
+const titre = document.querySelector('#titre');
+const desc = document.querySelector('#description');
+const URL = document.querySelector('#url');
+const tags = document.querySelector('#tag');  
+
 const btnAdd = document.querySelector('.add');
 const dialogAdd = document.querySelector('.dialog1');
 const btnClose = document.querySelector('.btn-close');
@@ -133,13 +140,6 @@ btnSort.addEventListener('click', () => {
 localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
 const saved = JSON.parse(localStorage.getItem('bookmarks'));
 
-const test = document.getElementById('bookMarks');
-
-const titre = document.querySelector('#titre');
-const desc = document.querySelector('#description');
-const URL = document.querySelector('#url');
-const tags = document.querySelector('#tag');
-
 btnAdd.addEventListener('click', (e) => {
   e.preventDefault();
   dialogAdd.showModal();
@@ -213,6 +213,7 @@ function createCard(bookMark) {
   const spanMonth = document.createElement('span');
 
   img1.setAttribute('alt', 'logo');
+  img1.classList.add('Logo-img');
   img2.setAttribute('alt', 'dots');
 
   left1.setAttribute('id', 'left');
@@ -264,6 +265,7 @@ function createCard(bookMark) {
   btnDots.appendChild(img2);
 
   end.append(Span, pin);
+  Tags.append(tags);
   Span.append(img3, span1, img4, span2, img5, span3);
   left1.append(img1, titles);
 

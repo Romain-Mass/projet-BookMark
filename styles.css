@@ -283,6 +283,10 @@ hr {
   gap: 10px;
 }
 
+#tag {
+  display: flex;
+}
+
 /* .hr {
   height: 1px;
   border-color: #dde9e7;
@@ -309,7 +313,7 @@ hr {
 }
 
 #left > img {
-  min-width: 20%;
+  width: 15%;
 }
 
 .Dots {
@@ -333,6 +337,7 @@ hr {
   width: 40%;
   border: none;
   border-radius: 16px;
+  gap: 20px;
 }
 
 .dialog1::backdrop {
@@ -343,6 +348,30 @@ hr {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  width: 90%;
+  gap: 15px;
+}
+
+.Logo-img {
+  border: 1px solid var(--colors-neutral-light-mode-100, #e8f0ef);
+  border-radius: 12px;
+}
+
+.dialog1 > form > label {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog1 > form > .buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: end;
+  justify-content: end;
+  gap: 15px;
+}
+
+#description {
+  height: 6vh;
 }
 
 .visits {
