@@ -6,7 +6,7 @@ const URL = document.querySelector('#url');
 const tag = document.getElementById('#tags');
 
 const btnAdd = document.querySelector('.add');
-const dialogAdd = document.querySelector('.dialog1');
+const dialogAdd = document.querySelector('dialog');
 const btnClose = document.querySelector('.btn-close');
 const cancel1 = document.querySelector('.btn-cancel');
 const btncCeate = document.querySelector('form');
@@ -232,9 +232,9 @@ function createCard(bookMark) {
   span2.textContent = bookMark.lastVisited;
   span3.textContent = bookMark.created;
 
-  img3.src = './bookMarks/eye.svg';
-  img4.src = './bookMarks/clock.svg';
-  img5.src = './bookMarks/calendar.svg';
+  img3.src = '../bookMarks/eye.svg';
+  img4.src = '../bookMarks/clock.svg';
+  img5.src = '../bookMarks/calendar.svg';
 
   img3.classList.add('img-end');
   img4.classList.add('img-end');
@@ -253,7 +253,7 @@ function createCard(bookMark) {
   // });
 
   for (let i = 0; i < bookMark.length; i++) {
-    for (let o = 0; o < bookMark.tags.length; i++) {
+    for (let o = 0; o < bookMark.tags.length; o++) {
       const p = document.createElement('p');
       p.textContent = bookMark.tags[i];
       Tags.append(p);
