@@ -3,7 +3,7 @@ const test = document.getElementById('bookMarks');
 const titre = document.querySelector('#titre');
 const desc = document.querySelector('#description');
 const URL = document.querySelector('#url');
-const tags = document.querySelector('#tag');  
+const tag = document.getElementById('#tags');
 
 const btnAdd = document.querySelector('.add');
 const dialogAdd = document.querySelector('.dialog1');
@@ -161,7 +161,7 @@ btncCeate.addEventListener('submit', () => {
     title: titre.value,
     url: URL.value,
     description: desc.value,
-    tags: tags.value
+    tags: tag.value
       .split(',')
       .map((t) => t.trim())
       .filter((t) => t !== ''),
@@ -175,7 +175,7 @@ btncCeate.addEventListener('submit', () => {
   createCard(nouveau);
 
   dialogAdd.style.display = 'none';
-  dialogAdd.close();
+  // dialogAdd.close();
   btncCeate.reset();
 });
 
@@ -246,15 +246,19 @@ function createCard(bookMark) {
   img1.src =
     'https://www.google.com/s2/favicons?domain=' + bookMark.url + '&sz=64';
 
-  tags.value
-    .split(',')
-    .map((t) => t.trim())
-    .filter((t) => t !== '')
-    .forEach((texte) => {
+  // bookMark.tags.value.forEach((texte) => {
+  //   const p = document.createElement('p');
+  //   p.textContent = texte;
+  //   Tags.append(p);
+  // });
+
+  for (let i = 0; i < bookMark.length; i++) {
+    for (let o = 0; o < bookMark.tags.length; i++) {
       const p = document.createElement('p');
-      p.textContent = texte;
+      p.textContent = bookMark.tags[i];
       Tags.append(p);
-    });
+    }
+  }
 
   Sect.classList.add('sect1');
   Tags.classList.add('Tag');
@@ -265,7 +269,7 @@ function createCard(bookMark) {
   btnDots.appendChild(img2);
 
   end.append(Span, pin);
-  Tags.append(tags);
+  Tags.append(tag);
   Span.append(img3, span1, img4, span2, img5, span3);
   left1.append(img1, titles);
 
@@ -278,4 +282,6 @@ function createCard(bookMark) {
 
 document.addEventListener('DOMContentLoaded', () => {
   bookMarks.forEach((b) => createCard(b));
+
+  createCard(bookMarks);
 });
