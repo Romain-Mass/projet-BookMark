@@ -121,7 +121,7 @@
       </div>
 
       <form method="dialog">
-        <label for="titre"">
+        <label for="titre">
           Title *
           <input type="text" id="titre" />
         </label>
@@ -135,8 +135,13 @@
         </label>
         <label for="tag">
           Tags *
-          <input type="text" id="tag" />
+          <input
+            type="text"
+            id="tag2"
+            placeholder="e.g. Design, Learning, Tools"
+          />
         </label>
+
         <div class="buttons">
           <button class="btn-cancel" type="button">Cancel</button>
           <button class="btn-add" type="submit">Add Bookmark</button>
@@ -352,6 +357,6 @@
         <div id="bookMarks"></div>
       </section>
     </main>
-    <script src="app.js"></script>
+    <script src="app.js" defer></script>
   </body>
 </html>
