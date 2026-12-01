@@ -3,7 +3,7 @@ const test = document.getElementById('bookMarks');
 const titre = document.querySelector('#titre');
 const desc = document.querySelector('#description');
 const URL = document.querySelector('#url');
-const tag = document.getElementById('#tags');
+const tag = document.querySelector('#tags');
 
 const btnAdd = document.querySelector('.add');
 const dialogAdd = document.querySelector('dialog');
@@ -16,7 +16,7 @@ const visit = document.querySelector('.visits');
 const btnSort = document.querySelector('.sort');
 const selections = document.querySelector('.select');
 
-const bookMarks = [
+const DEFAUTS = [
   {
     title: 'Frontend Mentor',
     url: 'frontendmentor.io',
@@ -129,6 +129,17 @@ const bookMarks = [
   },
 ];
 
+/* corrigé : on ne réécrase plus le localStorage à chaque chargement.
+   On relit d'abord, et on n'écrit les données par défaut que s'il n'y a rien. */
+const enregistres = JSON.parse(localStorage.getItem('bookmarks') || 'null');
+const bookMarks = Array.isArray(enregistres) ? enregistres : DEFAUTS;
+
+if (!Array.isArray(enregistres)) {
+  localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
+}
+
+const saved = bookMarks;
+
 btnSort.addEventListener('click', () => {
   if (selections.style.display === 'none') {
     selections.style.display = 'flex';
@@ -136,9 +147,6 @@ btnSort.addEventListener('click', () => {
     selections.style.display = 'none';
   }
 });
-
-localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
-const saved = JSON.parse(localStorage.getItem('bookmarks'));
 
 btnAdd.addEventListener('click', (e) => {
   e.preventDefault();
@@ -156,7 +164,11 @@ cancel1.addEventListener('click', () => {
   dialogAdd.style.display = 'none';
 });
 
-btncCeate.addEventListener('submit', () => {
+/* corrigé : preventDefault pour que le dialogue ne se ferme pas tout seul
+   avant qu'on ait lu les champs, + sauvegarde + reset propre */
+btncCeate.addEventListener('submit', (e) => {
+  e.preventDefault();
+
   const nouveau = {
     title: titre.value,
     url: URL.value,
@@ -167,23 +179,42 @@ btncCeate.addEventListener('submit', () => {
       .filter((t) => t !== ''),
     views: 0,
     lastVisited: 'Never',
-    created: '30 Nov',
+    /* corrigé : date réelle au lieu de '30 Nov' codé en dur */
+    created: new Date().toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+    }),
     pinned: false,
   };
 
   bookMarks.push(nouveau);
+  localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
+
   createCard(nouveau);
 
+  dialogAdd.close();
   dialogAdd.style.display = 'none';
-  // dialogAdd.close();
   btncCeate.reset();
 });
 
-const btnVisit = document.querySelector('.dots');
+/* corrigé : le menu des actions est délégué, sinon querySelector('.dots')
+   renvoie null au chargement (les cartes n'existent pas encore) */
+visit.style.display = 'none';
 
-// btnVisit.addEventListener('click', () => {
-//   visit.style.display = 'flex';
-// });
+test.addEventListener('click', (e) => {
+  const dots = e.target.closest('.dots');
+  if (!dots) return;
+  e.stopPropagation();
+  visit.style.display = visit.style.display === 'flex' ? 'none' : 'flex';
+});
+
+document.addEventListener('click', () => {
+  visit.style.display = 'none';
+});
+
+visit.addEventListener('click', (e) => {
+  e.stopPropagation();
+});
 
 function createCard(bookMark) {
   const card = document.createElement('div');
@@ -201,8 +232,6 @@ function createCard(bookMark) {
 
   const end = document.createElement('div');
   const Span = document.createElement('div');
-  const spans = document.createElement('div');
-  const spanDiv = document.createElement('div');
   const img3 = document.createElement('img');
   const span1 = document.createElement('p');
   const img4 = document.createElement('img');
@@ -210,15 +239,19 @@ function createCard(bookMark) {
   const img5 = document.createElement('img');
   const span3 = document.createElement('p');
   const pin = document.createElement('img');
-  const spanMonth = document.createElement('span');
+
+  /* corrigé : la carte n'avait aucune classe, donc aucun style ne s'appliquait */
+  card.classList.add('card');
 
   img1.setAttribute('alt', 'logo');
   img1.classList.add('Logo-img');
   img2.setAttribute('alt', 'dots');
 
-  left1.setAttribute('id', 'left');
+  /* corrigé : id="left" répété -> classe */
+  left1.classList.add('left');
 
   btnDots.classList.add('Dots');
+  btnDots.setAttribute('type', 'button');
   img2.classList.add('dots');
 
   h3.textContent = bookMark.title;
@@ -232,9 +265,10 @@ function createCard(bookMark) {
   span2.textContent = bookMark.lastVisited;
   span3.textContent = bookMark.created;
 
-  img3.src = '../bookMarks/eye.svg';
-  img4.src = '../bookMarks/clock.svg';
-  img5.src = '../bookMarks/calendar.svg';
+  /* corrigé : '../bookMarks/' remontait au-dessus de la racine */
+  img3.src = './bookMarks/eye.svg';
+  img4.src = './bookMarks/clock.svg';
+  img5.src = './bookMarks/calendar.svg';
 
   img3.classList.add('img-end');
   img4.classList.add('img-end');
@@ -244,21 +278,15 @@ function createCard(bookMark) {
   pin.classList.add('pinned');
 
   img1.src =
-    'https://www.google.com/s2/favicons?domain=' + bookMark.url + '&sz=64';
+    'https://www.google.com/s2/favicons?domain=' +
+    encodeURIComponent(bookMark.url) +
+    '&sz=64';
 
-  // bookMark.tags.value.forEach((texte) => {
-  //   const p = document.createElement('p');
-  //   p.textContent = texte;
-  //   Tags.append(p);
-  // });
-
-  for (let i = 0; i < bookMark.length; i++) {
-    for (let o = 0; o < bookMark.tags.length; o++) {
-      const p = document.createElement('p');
-      p.textContent = bookMark.tags[i];
-      Tags.append(p);
-    }
-  }
+  bookMark.tags.forEach((texte) => {
+    const p = document.createElement('p');
+    p.textContent = texte;
+    Tags.append(p);
+  });
 
   Sect.classList.add('sect1');
   Tags.classList.add('Tag');
@@ -268,8 +296,12 @@ function createCard(bookMark) {
 
   btnDots.appendChild(img2);
 
-  end.append(Span, pin);
-  Tags.append(tag);
+  if (bookMark.pinned) {
+    end.append(Span, pin);
+  } else {
+    end.append(Span);
+  }
+
   Span.append(img3, span1, img4, span2, img5, span3);
   left1.append(img1, titles);
 
@@ -282,6 +314,4 @@ function createCard(bookMark) {
 
 document.addEventListener('DOMContentLoaded', () => {
   bookMarks.forEach((b) => createCard(b));
-
-  createCard(bookMarks);
 });
