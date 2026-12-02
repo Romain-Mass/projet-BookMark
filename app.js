@@ -1,10 +1,16 @@
+alert('app.js lancé');
+
 document.addEventListener('DOMContentLoaded', () => {
+  alert('A');
+
   const test = document.getElementById('bookMarks');
 
   const titre = document.querySelector('#titre');
   const desc = document.querySelector('#description');
   const URL = document.querySelector('#url');
   const tag = document.querySelector('#tags');
+
+  const Nbtag = document.querySelectorAll('.tag');
 
   const btnAdd = document.querySelector('.add');
   const dialogAdd = document.querySelector('dialog');
@@ -130,16 +136,13 @@ document.addEventListener('DOMContentLoaded', () => {
     },
   ];
 
-  /* corrigé : on ne réécrase plus le localStorage à chaque chargement.
-   On relit d'abord, et on n'écrit les données par défaut que s'il n'y a rien. */
-  const enregistres = JSON.parse(localStorage.getItem('bookmarks') || 'null');
-  const bookMarks = Array.isArray(enregistres) ? enregistres : DEFAUTS;
+  const enregistres = JSON.parse(localStorage.getItem('bookmarks') || []);
+  const bookMarks = enregistres.length > 0 ? enregistres : DEFAUTS;
+  console.log('1. bookMarks :', bookMarks.length);
 
   if (!Array.isArray(enregistres)) {
     localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
   }
-
-  const saved = bookMarks;
 
   btnSort.addEventListener('click', () => {
     if (selections.style.display === 'none') {
@@ -192,6 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
 
     createCard(nouveau);
+    updateTagCount();
 
     dialogAdd.close();
     dialogAdd.style.display = 'none';
@@ -218,6 +222,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function createCard(bookMark) {
+    console.log('2. createCard appelée pour :', bookMark.title);
+
     const card = document.createElement('div');
     const Sect = document.createElement('div');
     const left1 = document.createElement('div');
@@ -311,7 +317,21 @@ document.addEventListener('DOMContentLoaded', () => {
     card.append(Sect, hr, para1, Tags, end);
 
     test.append(card);
+
+    console.log('3. cartes dans la page :', test.children.length);
   }
 
-  bookMarks.forEach((b) => createCard(b));
+  function updateTagCount() {
+    const counts = {};
+    alert('B');
+    bookMarks.forEach((b) => {
+      (b.tags || []).forEach((t) => {
+        const key = t.toLowerCase();
+        counts[key] = (counts[key] || 0) + 1;
+      });
+    });
+    document.querySelectorAll('.tag-count').forEach((el) => {
+      el.textContent = counts[el.dataset.tag] || 0;
+    });
+  }
 });

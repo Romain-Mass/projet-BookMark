@@ -65,14 +65,16 @@ header {
   padding: 3px;
 }
 
-.tags > div > label {
+.tag-left label {
   display: flex;
   flex-direction: row-reverse;
+  gap: 5px;
 }
 
 .tag-left {
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: row;
+  justify-content: space-between;
 }
 
 .tag-right {
