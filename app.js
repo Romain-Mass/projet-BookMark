@@ -136,11 +136,28 @@ document.addEventListener('DOMContentLoaded', () => {
     },
   ];
 
-  const enregistres = JSON.parse(localStorage.getItem('bookmarks') || []);
+  /* corrigé : getItem() renvoie null au premier lancement, et JSON.parse(null || [])
+     plantait (JSON.parse([]) -> JSON.parse('') -> SyntaxError).
+     On parse donc une chaîne '[]' par défaut, avec try/catch si le JSON est corrompu. */
+  let enregistres = [];
+  let aSauvegarder = false;
+  try {
+    const brut = localStorage.getItem('bookmarks');
+    if (brut) enregistres = JSON.parse(brut);
+    if (!Array.isArray(enregistres)) {
+      enregistres = [];
+      aSauvegarder = true;
+    }
+  } catch (err) {
+    console.warn('bookmarks illisible, réinitialisé :', err);
+    enregistres = [];
+    aSauvegarder = true;
+  }
+
   const bookMarks = enregistres.length > 0 ? enregistres : DEFAUTS;
   console.log('1. bookMarks :', bookMarks.length);
 
-  if (!Array.isArray(enregistres)) {
+  if (aSauvegarder) {
     localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
   }
 
