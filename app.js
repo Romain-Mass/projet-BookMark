@@ -1,8 +1,4 @@
-alert('app.js lancé');
-
 document.addEventListener('DOMContentLoaded', () => {
-  alert('A');
-
   const test = document.getElementById('bookMarks');
 
   const titre = document.querySelector('#titre');
@@ -136,17 +132,18 @@ document.addEventListener('DOMContentLoaded', () => {
     },
   ];
 
-  /* corrigé : getItem() renvoie null au premier lancement, et JSON.parse(null || [])
-     plantait (JSON.parse([]) -> JSON.parse('') -> SyntaxError).
-     On parse donc une chaîne '[]' par défaut, avec try/catch si le JSON est corrompu. */
   let enregistres = [];
   let aSauvegarder = false;
   try {
     const brut = localStorage.getItem('bookmarks');
-    if (brut) enregistres = JSON.parse(brut);
-    if (!Array.isArray(enregistres)) {
-      enregistres = [];
+    if (!brut) {
       aSauvegarder = true;
+    } else {
+      enregistres = JSON.parse(brut);
+      if (!Array.isArray(enregistres)) {
+        enregistres = [];
+        aSauvegarder = true;
+      }
     }
   } catch (err) {
     console.warn('bookmarks illisible, réinitialisé :', err);
@@ -155,7 +152,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const bookMarks = enregistres.length > 0 ? enregistres : DEFAUTS;
-  console.log('1. bookMarks :', bookMarks.length);
 
   if (aSauvegarder) {
     localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
@@ -185,8 +181,6 @@ document.addEventListener('DOMContentLoaded', () => {
     dialogAdd.style.display = 'none';
   });
 
-  /* corrigé : preventDefault pour que le dialogue ne se ferme pas tout seul
-   avant qu'on ait lu les champs, + sauvegarde + reset propre */
   btncCeate.addEventListener('submit', (e) => {
     e.preventDefault();
 
@@ -200,7 +194,6 @@ document.addEventListener('DOMContentLoaded', () => {
         .filter((t) => t !== ''),
       views: 0,
       lastVisited: 'Never',
-      /* corrigé : date réelle au lieu de '30 Nov' codé en dur */
       created: new Date().toLocaleDateString('en-GB', {
         day: '2-digit',
         month: 'short',
@@ -219,8 +212,6 @@ document.addEventListener('DOMContentLoaded', () => {
     btncCeate.reset();
   });
 
-  /* corrigé : le menu des actions est délégué, sinon querySelector('.dots')
-   renvoie null au chargement (les cartes n'existent pas encore) */
   visit.style.display = 'none';
 
   test.addEventListener('click', (e) => {
@@ -239,8 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function createCard(bookMark) {
-    console.log('2. createCard appelée pour :', bookMark.title);
-
     const card = document.createElement('div');
     const Sect = document.createElement('div');
     const left1 = document.createElement('div');
@@ -264,14 +253,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const span3 = document.createElement('p');
     const pin = document.createElement('img');
 
-    /* corrigé : la carte n'avait aucune classe, donc aucun style ne s'appliquait */
     card.classList.add('card');
 
     img1.setAttribute('alt', 'logo');
     img1.classList.add('Logo-img');
     img2.setAttribute('alt', 'dots');
 
-    /* corrigé : id="left" répété -> classe */
     left1.classList.add('left');
 
     btnDots.classList.add('Dots');
@@ -289,7 +276,6 @@ document.addEventListener('DOMContentLoaded', () => {
     span2.textContent = bookMark.lastVisited;
     span3.textContent = bookMark.created;
 
-    /* corrigé : '../bookMarks/' remontait au-dessus de la racine */
     img3.src = './bookMarks/eye.svg';
     img4.src = './bookMarks/clock.svg';
     img5.src = './bookMarks/calendar.svg';
@@ -334,13 +320,10 @@ document.addEventListener('DOMContentLoaded', () => {
     card.append(Sect, hr, para1, Tags, end);
 
     test.append(card);
-
-    console.log('3. cartes dans la page :', test.children.length);
   }
 
   function updateTagCount() {
     const counts = {};
-    alert('B');
     bookMarks.forEach((b) => {
       (b.tags || []).forEach((t) => {
         const key = t.toLowerCase();
@@ -351,4 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
       el.textContent = counts[el.dataset.tag] || 0;
     });
   }
+
+  bookMarks.forEach((b) => createCard(b));
+  updateTagCount();
 });
