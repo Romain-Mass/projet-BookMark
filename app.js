@@ -6,8 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const URL = document.querySelector('#url');
   const tag = document.querySelector('#tags');
 
-  const Nbtag = document.querySelectorAll('.tag');
-
   const btnAdd = document.querySelector('.add');
   const dialogAdd = document.querySelector('dialog');
   const btnClose = document.querySelector('.btn-close');
@@ -18,6 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const btnSort = document.querySelector('.sort');
   const selections = document.querySelector('.select');
+
+  const btnArchived = document.querySelector('.archiv');
 
   const DEFAUTS = [
     {
@@ -334,6 +334,20 @@ document.addEventListener('DOMContentLoaded', () => {
       el.textContent = counts[el.dataset.tag] || 0;
     });
   }
+
+  btnArchived.addEventListener('click', (e) => {
+    test.innerHTML = '';
+    e.preventDefault();
+
+    let cardsArchived = [];
+
+    for (let a = 0; a < DEFAUTS.length; a++) {
+      if (bookMarks.pinned == true) {
+        cardsArchived.push(bookMarks[a]);
+      }
+      test.append(cardsArchived);
+    }
+  });
 
   bookMarks.forEach((b) => createCard(b));
   updateTagCount();

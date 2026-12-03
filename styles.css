@@ -78,9 +78,12 @@ header {
 }
 
 .tag-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: var(--background-color-all);
-  height: 20px;
-  width: 20px;
+  height: 25px;
+  width: 25px;
   border-radius: 50%;
   border: 1px solid var(--colors-neutral-light-mode-300, #dde9e7);
 }
@@ -146,7 +149,11 @@ header {
 .tags {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+}
+
+.tag-count {
+  font-size: 13px;
 }
 
 .tags > div > label {
@@ -176,18 +183,33 @@ main {
 .archived {
   display: flex;
   align-items: center;
+  gap: 5px;
+}
+
+.archiv {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
   justify-content: start;
   gap: 10px;
   width: 98%;
-  margin-left: 12px;
+  margin-left: 6px;
 }
 
 .home {
+  display: flex;
+  gap: 10px;
+}
+
+.archivs {
+  background-color: white;
+  border: none;
+}
+
+.selec {
   background-color: var(--background-home);
   display: flex;
   align-items: center;
-  justify-content: start;
-  gap: 10px;
   padding: 7px;
   width: 100%;
   border-radius: 5px;
