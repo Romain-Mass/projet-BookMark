@@ -448,3 +448,76 @@ hr {
   display: flex;
   gap: 5px;
 }
+
+/* .notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  padding: 16px 20px;
+  background-color: #ffffff;
+  color: #051513;
+  border-radius: 8px;
+  border: 1px solid var(--colors-neutral-light-mode-300, #dde9e7);
+  opacity: 0;
+  transform: translateX(120%);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+  pointer-events: none;
+  width: 25%;
+  gap: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+
+.notification.visible {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.notification p {
+  display: block;
+  margin-bottom: 4px;
+} */
+
+#notifications {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2000;
+  pointer-events: none;
+}
+
+.notification {
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  width: 100%;
+  gap: 90px;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background-color: #ffffff;
+  color: #051513;
+  border-radius: 8px;
+  border: 1px solid var(--colors-neutral-light-mode-300, #dde9e7);
+}
+
+.notif-left {
+  gap: 5px;
+  display: flex;
+  width: 100%;
+}
+
+.notification.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -17,6 +17,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnSort = document.querySelector('.sort');
   const selections = document.querySelector('.select');
 
+  const notifContainer = document.getElementById('notifications');
+  const notifTemplate = notifContainer.querySelector('.notification');
+
+  notifTemplate.remove();
+
+  function afficherNotification(message) {
+    const notif = notifTemplate.cloneNode(true);
+    notif.querySelector('.textNotif').textContent = message;
+
+    notif.querySelector('.notif-close').addEventListener('click', () => {
+      cacherNotif(notif);
+    });
+
+    notifContainer.append(notif);
+    requestAnimationFrame(() => notif.classList.add('visible'));
+
+    setTimeout(() => cacherNotif(notif), 4000);
+  }
+
+  function cacherNotif(notif) {
+    notif.classList.remove('visible');
+    notif.addEventListener('transitionend', () => notif.remove(), {
+      once: true,
+    });
+  }
+
   let currentURL = '';
 
   const DEFAUTS = [
@@ -269,6 +295,8 @@ document.addEventListener('DOMContentLoaded', () => {
     ),
   );
 
+  const textNotif = document.getElementById('textNotif');
+
   /* ---------- Dialog d'ajout ---------- */
   btnAdd.addEventListener('click', (e) => {
     e.preventDefault();
@@ -315,6 +343,8 @@ document.addEventListener('DOMContentLoaded', () => {
     dialogAdd.close();
     dialogAdd.style.display = 'none';
     btncCeate.reset();
+
+    afficherNotification('Bookmark added successfully.');
   });
 
   function createCard(bookMark) {
@@ -456,6 +486,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelector('#copy').addEventListener('click', () => {
     copy();
+    afficherNotification('Copy successfuly');
   });
 
   navHome.classList.add('active');
