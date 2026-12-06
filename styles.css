@@ -190,12 +190,17 @@ main {
   display: flex;
 }
 
+#compt {
+  width: max-content;
+  align-self: end;
+}
+
 .choice {
   background-color: var(--background-color-first);
   padding: 15px 30px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 10px;
   width: 17%;
   height: 94vh;
 }
@@ -429,7 +434,8 @@ hr {
   gap: 15px;
 }
 
-#description {
+#monchamp {
+  resize: none;
   height: 7vh;
 }
 

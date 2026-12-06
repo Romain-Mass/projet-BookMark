@@ -3,16 +3,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const titre = document.querySelector('#titre');
   const desc = document.querySelector('#description');
-  const URL = document.querySelector('#url');
+  const urlInput = document.querySelector('#url');
   const tag = document.querySelector('#tags');
 
   const btnAdd = document.querySelector('.add');
   const dialogAdd = document.querySelector('dialog');
   const btnClose = document.querySelector('.btn-close');
   const cancel1 = document.querySelector('.btn-cancel');
-  const btncCeate = document.querySelector('form');
+  const formAdd = document.querySelector('form');
+  const btnSave = document.querySelector('.btn-add');
 
   const visit = document.querySelector('.visits');
+  const visi = document.querySelector('.visit');
+  const edit = document.querySelector('.edi');
+  const arch1 = document.querySelector('.arch');
+  const arch2 = document.querySelector('.arch2');
 
   const btnSort = document.querySelector('.sort');
   const selections = document.querySelector('.select');
@@ -44,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let currentURL = '';
+  let editIndex = null;
 
   const DEFAUTS = [
     {
@@ -139,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
       url: 'freecodecamp.org',
       description:
         'Learn to code for free. Build projects. Earn certifications. An open source community that helps you learn to code with free online courses and certifications.',
-      tags: ['Learing', 'Practice', 'Community'],
+      tags: ['Learning', 'Practice', 'Community'],
       views: 28,
       lastVisited: '30 Aug',
       created: '05 Feb',
@@ -157,8 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
       pinned: false,
     },
   ];
-
-  let count = 0;
 
   let enregistres = [];
   let aSauvegarder = false;
@@ -188,16 +192,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function fermerSelect() {
     selections.classList.remove('open');
   }
-
-  btnSort.addEventListener('click', (e) => {
-    e.stopPropagation();
-    fermerVisits();
-    selections.classList.toggle('open');
-  });
-
-  selections.addEventListener('click', (e) => {
-    e.stopPropagation();
-  });
 
   function positionnerMenu(menu, declencheur) {
     const marge = 8;
@@ -237,6 +231,16 @@ document.addEventListener('DOMContentLoaded', () => {
     return /^https?:\/\//i.test(propre) ? propre : 'https://' + propre;
   }
 
+  function formaterDate(valeur) {
+    if (typeof valeur === 'number') {
+      return new Date(valeur).toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+      });
+    }
+    return valeur;
+  }
+
   function ouvrirVisits(dots) {
     ancreVisits = dots;
 
@@ -260,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fermerVisits();
 
   test.addEventListener('click', (e) => {
-    const dots = e.target.closest('.dots');
+    const dots = e.target.closest('.Dots');
     if (!dots) return;
     e.stopPropagation();
     fermerSelect();
@@ -268,6 +272,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   visit.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
+
+  btnSort.addEventListener('click', (e) => {
+    e.stopPropagation();
+    fermerVisits();
+    selections.classList.toggle('open');
+  });
+
+  selections.addEventListener('click', (e) => {
     e.stopPropagation();
   });
 
@@ -295,56 +309,103 @@ document.addEventListener('DOMContentLoaded', () => {
     ),
   );
 
-  const textNotif = document.getElementById('textNotif');
-
-  /* ---------- Dialog d'ajout ---------- */
+  /* ---------- Dialog d'ajout / édition ---------- */
   btnAdd.addEventListener('click', (e) => {
     e.preventDefault();
+    editIndex = null;
+    btnSave.textContent = 'Create Bookmark';
+    formAdd.reset();
     dialogAdd.showModal();
     dialogAdd.style.display = 'flex';
   });
 
-  btnClose.addEventListener('click', () => {
+  function fermerDialog() {
+    editIndex = null;
+    btnSave.textContent = 'Create Bookmark';
+    formAdd.reset();
     dialogAdd.close();
     dialogAdd.style.display = 'none';
-  });
+  }
 
-  cancel1.addEventListener('click', () => {
-    dialogAdd.close();
-    dialogAdd.style.display = 'none';
-  });
+  btnClose.addEventListener('click', fermerDialog);
+  cancel1.addEventListener('click', fermerDialog);
 
-  btncCeate.addEventListener('submit', (e) => {
+  function rafraichirCartes() {
+    test.querySelectorAll('.card').forEach((c) => c.remove());
+    bookMarks.forEach((b) => createCard(b));
+  }
+
+  formAdd.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    const nouveau = {
+    const donnees = {
       title: titre.value,
-      url: URL.value,
+      url: urlInput.value,
       description: desc.value,
       tags: tag.value
         .split(',')
         .map((t) => t.trim())
         .filter((t) => t !== ''),
-      views: count,
-      lastVisited: 'Never',
-      created: new Date().toLocaleDateString('en-GB', {
-        day: '2-digit',
-        month: 'short',
-      }),
-      pinned: false,
     };
 
-    bookMarks.push(nouveau);
-    localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
+    if (editIndex === null) {
+      bookMarks.push({
+        ...donnees,
+        views: 0,
+        lastVisited: 'Never',
+        created: Date.now(),
+        pinned: false,
+      });
+      createCard(bookMarks[bookMarks.length - 1]);
+      afficherNotification('Bookmark added successfully.');
+    } else {
+      const cible = bookMarks[editIndex];
+      cible.title = donnees.title;
+      cible.url = donnees.url;
+      cible.description = donnees.description;
+      cible.tags = donnees.tags;
+      editIndex = null;
+      btnSave.textContent = 'Create Bookmark';
+      rafraichirCartes();
+      afficherNotification('Bookmark updated successfully.');
+    }
 
-    createCard(nouveau);
-    updateTagCount();
+    localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
 
     dialogAdd.close();
     dialogAdd.style.display = 'none';
-    btncCeate.reset();
+    formAdd.reset();
+  });
 
-    afficherNotification('Bookmark added successfully.');
+  edit.addEventListener('click', (e) => {
+    e.preventDefault();
+    editIndex = bookMarks.findIndex((b) => b.url === currentURL);
+    if (editIndex === -1) {
+      editIndex = null;
+      return;
+    }
+
+    const cible = bookMarks[editIndex];
+    titre.value = cible.title;
+    urlInput.value = cible.url;
+    bookMarks.create = Date.now();
+    desc.value = cible.description;
+    tag.value = (cible.tags || []).join(', ');
+    btnSave.textContent = 'Save Bookmark';
+
+    dialogAdd.showModal();
+    dialogAdd.style.display = 'flex';
+  });
+
+  visi.addEventListener('click', () => {
+    const index = bookMarks.findIndex((b) => b.url === currentURL);
+    if (index === -1) return;
+
+    bookMarks[index].lastVisited = Date.now();
+    bookMarks[index].views = (bookMarks[index].views || 0) + 1;
+
+    localStorage.setItem('bookmarks', JSON.stringify(bookMarks));
+    rafraichirCartes();
   });
 
   function createCard(bookMark) {
@@ -392,8 +453,8 @@ document.addEventListener('DOMContentLoaded', () => {
     Span.classList.add('Span');
 
     span1.textContent = bookMark.views;
-    span2.textContent = bookMark.lastVisited;
-    span3.textContent = bookMark.created;
+    span2.textContent = formaterDate(bookMark.lastVisited);
+    span3.textContent = formaterDate(bookMark.created);
 
     img3.src = './bookMarks/eye.svg';
     img4.src = './bookMarks/clock.svg';
@@ -424,7 +485,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     btnDots.appendChild(img2);
     btnDots.dataset.url = bookMark.url;
-    img2.dataset.url = bookMark.url;
 
     if (bookMark.pinned) {
       end.append(Span, pin);
@@ -458,12 +518,8 @@ document.addEventListener('DOMContentLoaded', () => {
   bookMarks.forEach((b) => createCard(b));
   updateTagCount();
 
-  function copy(e) {
-    // e.preventDefault();
-    const url = currentURL.startsWith('http')
-      ? currentURL
-      : 'https://' + currentURL;
-    navigator.clipboard.writeText(url);
+  function copy() {
+    navigator.clipboard.writeText(normaliserURL(currentURL));
   }
 
   const add = document.querySelector('.add1');
@@ -479,15 +535,13 @@ document.addEventListener('DOMContentLoaded', () => {
     fermerVisits();
   }
 
-  const visi = document.querySelector('.visit');
-  const arch1 = document.querySelector('.arch');
-  const edit = document.querySelector('.edi');
-  const arch2 = document.querySelector('.arch2');
-
-  document.querySelector('#copy').addEventListener('click', () => {
-    copy();
-    afficherNotification('Copy successfuly');
-  });
+  const btnCopy = document.querySelector('#copy');
+  if (btnCopy) {
+    btnCopy.addEventListener('click', () => {
+      copy();
+      afficherNotification('Copy successfuly');
+    });
+  }
 
   navHome.classList.add('active');
 
